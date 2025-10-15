@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Record Blockchain</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🩺 Medical Record Blockchain</h1>
+        <p>A simulation for secure storage and sharing of medical records.</p>
+
+        <div class="main-layout">
+            <div class="form-container patient-portal">
+                <h2>Patient Portal: Add a Record</h2>
+                <input type="text" id="patientId" placeholder="Patient ID (e.g., PID-12345)" required>
+                <input type="text" id="recordType" placeholder="Record Type (e.g., Blood Test)" required>
+                <textarea id="details" placeholder="Record Details & Results..."></textarea>
+                <label for="reportFile">Upload Report File:</label>
+                <input type="file" id="reportFile">
+                <div class="share-option">
+                    <input type="checkbox" id="shareRecord">
+                    <label for="shareRecord">Share this record with authorized doctors</label>
+                </div>
+                <button id="addRecordBtn">Add Record to Blockchain</button>
+            </div>
+
+            <div class="form-container doctor-portal">
+                <h2>Doctor's Portal: View Records</h2>
+                <input type="text" id="patientIdQuery" placeholder="Enter Patient ID to View Records">
+                <button id="viewRecordsBtn">Fetch Shared Records</button>
+                <div id="doctorView">
+                    <p>No records fetched yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="verification-container">
+            <h2>Verify a Specific Report</h2>
+            <p>Upload a report to check its authenticity against the blockchain record.</p>
+            <label for="blockNumber">Block # to Verify:</label>
+            <input type="number" id="blockNumber" placeholder="Enter Block Index (e.g., 1)">
+            <label for="reportToVerify">Report File to Verify:</label>
+            <input type="file" id="reportToVerify">
+            <button id="verifyReportBtn">Verify Report File</button>
+            <p id="reportStatus">Status: Awaiting verification.</p>
+        </div>
+        
+        <div class="verification-container">
+            <h2>Blockchain Integrity</h2>
+            <button id="verifyChainBtn">Verify Entire Chain</button>
+            <p id="chainStatus">Status: Not yet verified.</p>
+        </div>
+
+        <div class="blockchain-container">
+            <h2>Full Blockchain Ledger</h2>
+            <div id="blockchain"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
